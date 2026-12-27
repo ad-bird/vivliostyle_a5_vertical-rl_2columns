@@ -15,12 +15,3 @@ h1{
   font-size:0;
   margin:5mm 0 0 0;
   }
-
-.タイトル{
-  font-size:11pt;
-  margin-bottom:5pt;
-}
-
-.奥付詳細{
-  line-height: 0.5em; /*行間*/
-}
