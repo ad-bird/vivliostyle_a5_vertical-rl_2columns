@@ -136,10 +136,12 @@ neko<br>
     - `{.bottom}`：ページ下段に配置。
     - `{.page}`：ページに表示されるのは画像だけ。
     - `{.here}`：テキストの回り込みはせず、記入された場所に配置。
+- 目次に表示させたくない見出しは、`# はじめに {#no-toc-はじめに .no-toc}`のようにする。
+
 
 ## vivliostyle.config.js を適宜修正
 
-vivliostyle.config.js で適宜、原稿のmarkdown（.md）ファイルを指定する。
+vivliostyle.config.js で適宜、原稿のMarkdown（.md）ファイルを指定する。
 
 ## ブラウザでプレビュー
 
