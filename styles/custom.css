@@ -1,0 +1,218 @@
+/* ===================================
+ * ページレイアウト
+ * =================================== */
+/* 行間や行数を変えて上下の段で行がズレた場合は、最後の「+ ◯mm」で微調整。「+ ◯mm」は後述の左ページのノドにも反映させる */
+@page {
+  width: calc(1rem * var(--vs-line-height) * var(--vs-theme-bunko--num-of-line) + 2mm) !important;
+}
+
+/* 右ページ */
+@page :right {
+  --vs-page--margin-left: 15mm;   /* ノド （希望幅のみ）*/
+  --vs-page--mbox-top-margin-bottom: 2em; /* ヘッダーと本文の間 */
+}
+
+/* 左ページ */
+@page :left {
+  --vs-page--margin-right: 17mm;  /* ノド （右ページノド幅 ＋ 上記の「+ ◯mm」）*/
+  --vs-page--mbox-top-margin-bottom: 2em; /* ヘッダーと本文の間 */
+}
+
+:root {
+/* ページサイズ */
+--vs-page--size: A5;
+--vs-line-height: 1.8; /*行間*/
+--vs-theme-bunko--num-of-line: 18; /*行数*/
+--vs-theme-bunko--num-of-character: 50; /*上段＋下段＋段組間＋α文字数*/
+
+/* 段組みレイアウト */
+--vs-columns: 2;
+--vs-column-gap: 2em;
+--vs-column-fill: auto;
+}
+
+:root {
+/* ===================================
+ * 見出し
+ * =================================== */
+/* 見出しの占有幅（block-size）を「本文の整数倍」に物理ロックする */
+h1 {
+  block-size: calc(1rem * var(--vs-line-height) * 3) !important; /* 3行分 */
+  line-height: calc(1rem * var(--vs-line-height) * 3) !important;
+  margin-block: 0 !important;
+  padding-block: 0 !important;
+}
+  
+h2 {
+  block-size: calc(1rem * var(--vs-line-height) * 2) !important; /* 2行分 */
+  line-height: calc(1rem * var(--vs-line-height) * 2) !important;
+  margin-block: 0 !important;
+  padding-block: 0 !important;
+}
+  
+h3, h4, h5, h6 {
+  block-size: calc(1rem * var(--vs-line-height) * 1) !important; /* 1行分 */
+  line-height: calc(1rem * var(--vs-line-height) * 1) !important;
+  margin-block: 0 !important;
+  padding-block: 0 !important;
+}
+
+/* 見出しを目次に表示させないようにする（表紙・奥付）。*/
+/*href に "#no-toc" を含むリンクの親 li をすべて非表示にする */
+nav#toc li:has(a[href*="#no-toc"]),
+[role="doc-toc"] li:has(a[href*="#no-toc"]) {display: none;}
+
+/* ===================================
+ * 文字効果（圏点・文字詰め・濁点）ルビはruby.jsで設定
+ * =================================== */
+
+/*圏点（傍点）*/
+.kenten{
+  text-emphasis-style: filled dot;
+}
+.shirokenten{
+  text-emphasis-style: open dot;
+}
+.bouten{
+  text-emphasis-style: sesame;
+}
+.shiromaru{
+  text-emphasis-style: open circle;
+}
+.kuromaru{
+  text-emphasis-style: filled circle;
+}
+
+/*文字詰め*/
+.tume1{letter-spacing: -0.1mm;}
+.tume2{letter-spacing: -0.2mm;}
+.tume3{letter-spacing: -0.3mm;}	
+.tume4{letter-spacing: -0.4mm;}
+.tume5{letter-spacing: -0.5mm;}
+.tume6{letter-spacing: -0.6mm;}
+.tume7{letter-spacing: -0.7mm;}
+.tume8{letter-spacing: -0.8mm;}
+.tume9{letter-spacing: -0.9mm;}
+.tume10{letter-spacing: -1.0mm;}
+.tume11{letter-spacing: -1.1mm;}
+.tume12{letter-spacing: -1.2mm;}
+.tume13{letter-spacing: -1.3mm;}
+.tume14{letter-spacing: -1.4mm;}
+.tume15{letter-spacing: -1.5mm;}
+
+/*文字に濁点*/
+.dakuten {
+  display: inline;
+  position: relative;
+}
+
+.dakuten::after {
+  content: "゛";
+  position: absolute;
+  top: -1.6em;
+  right: 0em;
+  font-size: 1em;
+  line-height: 1;
+}
+
+/* ===================================
+ * 目次
+ * =================================== */
+/* リーダーの設定とページ番号数字を縦中横に（漢数字にするときは無効に） */
+nav#toc li a::after,
+[role="doc-toc"] li a::after {
+  content: leader("…") target-counter(attr(href), page);
+  text-combine-upright: all;
+ }
+
+/* ===================================
+ * 画像
+ * =================================== */
+
+/* 1. 共通スタイル（画像単体の段落 :only-child のみに限定） */
+figure:has(.top),
+figure:has(.bottom),
+figure:has(.here),
+figure:has(.page),
+p:has(> img.top:only-child),
+p:has(> img.bottom:only-child),
+p:has(> img.here:only-child),
+p:has(> img.page:only-child) {
+  margin: 0 !important;
+  padding: 0 !important;
+  text-indent: 0 !important;
+  writing-mode: horizontal-tb !important;
+  text-align: center !important;
+  break-inside: avoid !important;
+}
+
+/* 2. [t] Top */
+figure:has(.top),
+p:has(> img.top:only-child) {
+  float: top !important;
+  float-reference: page !important;
+  width: 100% !important;
+  margin-block-end: 1rem !important;/*画像の下に文字が回り込んだら、ここを調整*/
+}
+
+/* 3. [b] Bottom */
+figure:has(.bottom),
+p:has(> img.bottom:only-child) {
+  float: bottom !important;
+  float-reference: page !important;
+  width: 100% !important;
+  margin-block-start: 1rem !important;
+}
+
+/* 4. [h] Here */
+figure:has(.here),
+p:has(> img.here:only-child) {
+  float: none !important;
+  margin-inline: 2rem !important;
+}
+
+/* 5. [p] Page */
+figure:has(.page),
+p:has(> img.page:only-child) {
+  float: top !important;
+  float-reference: page !important;
+  width: var(--vs-page--width) !important;
+  height: var(--vs-page--height) !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: center !important;
+  align-items: center !important;
+}
+
+/* 6. 画像サイズの制御（t / b / h 用） */
+img.top,
+img.bottom,
+img.here {
+  max-height: calc(var(--vs-page--height) * 0.44) !important;
+  max-width: 100% !important;
+  width: auto !important;
+  height: auto !important;
+  object-fit: contain !important;
+}
+
+/* 7. 画像サイズの制御（独立ページ p 用：キャプションが無い分も綺麗に最大化） */
+img.page {
+  max-width: 100% !important;
+  max-height: calc(var(--vs-page--height) - 3rem) !important;
+  width: auto !important;
+  height: auto !important;
+  object-fit: contain !important;
+}
+
+/* 図表のラベル */
+figcaption{
+  margin-top:0pt !important; /*図・写真とキャプションとの間*/
+  margin-bottom:0pt !important;
+  font-size:8pt !important; /*キャプションのフォントサイズ*/
+}
+
+/* 改ページ（白紙挿入） */
+.pagebreak{break-before: page;}
+
+}
+

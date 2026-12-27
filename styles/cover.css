@@ -1,0 +1,29 @@
+@page {
+  size: A5;
+  margin: 0mm 18mm; /*（上下）mm （左右）mm の余白*/
+}
+body {
+  column-count: 1;
+  font-family: serif;
+  line-height: 1.5em;
+  writing-mode: vertical-rl;
+}
+
+.right-space{
+  margin-right:53mm /*タイトルの右余白*/
+}
+
+.title{
+  font-size:18pt; /*タイトルのフォントサイズ*/
+  margin-top:55mm; /*タイトルの上部*/
+  margin-bottom:15mm; /*タイトルと作者名の間 */
+  display:inline;
+  }
+
+.author{
+  font-size:13pt; /*作者名のフォントサイズ*/
+  margin:0 0 0 0;
+  display:inline;
+}
+/* 改ページ */
+.pagebreak{break-before: page;}

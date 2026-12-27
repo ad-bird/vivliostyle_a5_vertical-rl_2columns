@@ -1,0 +1,26 @@
+/* 段組なし */
+@page {
+  size: A5;
+  margin: 0mm 18mm; /*（上下）mm （左右）mm の余白*/
+}
+body {
+  column-count: 1;
+  font-family: serif;
+  font-size:9pt;
+  line-height: 1.5em;
+}
+
+h1{
+  color: white; /*フォントの色を白にして見かけ上、見えなくする*/
+  font-size:0;
+  margin:5mm 0 0 0;
+  }
+
+.タイトル{
+  font-size:11pt;
+  margin-bottom:5pt;
+}
+
+.奥付詳細{
+  line-height: 0.5em; /*行間*/
+}

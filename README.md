@@ -1,2 +1,131 @@
-# vivliostyle_a5_vertical-rl_2columns
-Vivliostyle CLI で A5・縦書き・2段組の小説本・エッセイ本を作る
+# Vivliostyle CLI で A5・縦書き・2段組の小説本・エッセイ本を作る
+
+## Node.jsをインストール
+
+Node.jsがインストールされていなかったら、インストール。
+
+LTS版でよい。
+
+[Node.js — Node.js®をダウンロードする](https://nodejs.org/ja/download)
+
+## Vivliostyle CLIをインストール
+
+ターミナル（WindowsであればPowerShell）を開いて、以下を実行。
+
+    npm install -g @vivliostyle/cli
+
+途中で`npm warn deprecated …`がたくさん出てくることがあるが、あまり気にしなくていいはず。
+
+インストールされたかどうかを確認。
+
+    vivliostyle -v
+
+以下のような感じで表示されたらOK
+
+```
+cli: 11.6.1
+core: 2.47.2
+
+```
+
+## プロジェクト作成
+
+任意のディレクトリ内で右クリック＞「ターミナルで開く」でPowershellを起動。
+
+例えば「neko」というプロジェクトを作成する場合は
+
+    vivliostyle create neko
+
+とすると、プロジェクト新規作成のために「What's the title of your publication?」などと質問してくるので、下記のように入力または選択。
+
+テンプレートを「**Basic (Japanese)**」、
+テーマを文庫用テーマである「**theme-bunko**」を選択すること。
+
+```
+$ vivliostyle create neko
+║
+◇─ What's the title of your publication?
+║  吾輩は猫である
+║
+◇─ What's the author name?
+║  夏目漱石
+║
+◇─ What's the language?
+║  Japanese
+║
+◇─ What's the project template?
+║  Basic (Japanese)
+║
+◇─ Fetching a list of Vivliostyle themes...
+║
+◇─ What's the project theme?
+║  @vivliostyle/theme-bunko
+║
+◇─ Should we install dependencies? (You can install them later.)
+║  Yes
+║
+╙─ All configurations are set! Creating your project...
+
+（中略）
+
+SUCCESS Successfully created a project at neko
+
+Next steps:
+1. Navigate to neko
+2. Create and edit Markdown files
+3. Modify the entry field in vivliostyle.config.js
+4. npm run preview to open a preview browser window
+5. npm run build to generate the output file
+
+For more information, visit https://docs.vivliostyle.org.
+
+🖋 Happy writing!
+```
+
+nekoというディレクトリができているはず。
+
+ターミナルを一度終了。
+
+## 設定ファイルの準備・ディレクトリ・ファイル構成
+
+このレポジトリのディレクトリ・ファイル群を、nekoディレクトリ内に上書きコピー。
+
+主なディレクトリ・ファイル構成は以下のとおり。
+
+neko<br>
+├── **image**<br>
+│　　├── cat001.jpg<br>
+│　　├── cat002.jpg<br>
+│　　├── cat003.jpg<br>
+│　　└── cat004.jpg<br>
+├── node_modules<br>
+├── package-lock.json<br>
+├── package.json<br>
+├── **scripts**<br>
+│　　└── **ruby.js**<br>
+├── **styles**<br>
+│　　├── blank.css<br>
+│　　├── **colophon.css**<br>
+│　　├── **cover.css**<br>
+│　　├── **custom.css**<br>
+│　　└── main.css<br>
+├── **vivliostyle.config.js**<br>
+└── **原稿**<br>
+　　　├── 000a\_表紙.md<br>
+　　　├── 000b\_はじめに.md<br>
+　　　├── 001.md<br>
+　　　├── 002.md<br>
+　　　├── 098\_あとがき.md<br>
+　　　└── 099\_奥付.md
+
+## ブラウザでプレビュー
+
+プロジェクトディレクトリ内（「neko」ディレクトリ内）で右クリック＞「ターミナルで開く」で以下を実行。
+
+    vivliostyle preview
+
+## PDF出力
+
+同じく以下を実行。
+
+    vivliostyle build
