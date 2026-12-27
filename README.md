@@ -40,6 +40,9 @@ core: 2.47.2
 テンプレートを「**Basic (Japanese)**」、
 テーマを文庫用テーマである「**theme-bunko**」を選択すること。
 
+文庫用テーマについては
+[themes/packages/@vivliostyle/theme-bunko at main · vivliostyle/themes](https://github.com/vivliostyle/themes/tree/main/packages/%40vivliostyle/theme-bunko)も参考に。
+
 ```
 $ vivliostyle create neko
 ║
@@ -116,6 +119,27 @@ neko<br>
 　　　├── 002.md<br>
 　　　├── 098\_あとがき.md<br>
 　　　└── 099\_奥付.md
+
+
+## 原稿データ作成
+
+「原稿」ディレクトリ内に、テキストエディタ（メモ帳など）でmarkdown（.md）ファイルを作成。
+
+ファイル名は任意だが、vivliostyle.config.jsで指定するファイル名と同じにする。
+
+※注意点：
+
+- **１つの原稿ファイル**に**h1（#）見出しは１つだけ**。
+- <u>**ルビを使う原稿には冒頭に`<script src="../../scripts/ruby.js"></script>`を書く**</u>。
+- 画像は`![キャプション](../image/cat001.jpg){.top}` のように書く。
+    - `{.top}`：ページ上段に配置。
+    - `{.bottom}`：ページ下段に配置。
+    - `{.page}`：ページに表示されるのは画像だけ。
+    - `{.here}`：テキストの回り込みはせず、記入された場所に配置。
+
+## vivliostyle.config.js を適宜修正
+
+vivliostyle.config.js で適宜、原稿のmarkdown（.md）ファイルを指定する。
 
 ## ブラウザでプレビュー
 
