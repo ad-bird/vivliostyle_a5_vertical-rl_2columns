@@ -8,7 +8,7 @@
 
     // 子要素 <rt> のインラインスタイルを直接 !important 付きで上書き
     rt.style.setProperty('position', 'absolute', 'important');
-    rt.style.setProperty('right', '-0.7em', 'important'); //親文字とルビの距離
+    rt.style.setProperty('right', '-0.4em', 'important'); //親文字とルビの距離
     rt.style.setProperty('font-size', '0.5em', 'important');
     rt.style.setProperty('line-height', '1', 'important');
     rt.style.setProperty('white-space', 'nowrap', 'important');
