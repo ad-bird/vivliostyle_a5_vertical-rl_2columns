@@ -3,6 +3,8 @@
   function applyRubyStyles(ruby, rt, isOver) {
     // 親要素 <ruby> のスタイル
     ruby.style.setProperty('position', 'relative', 'important');
+    ruby.style.setProperty('display', 'inline-block', 'important');
+    ruby.style.setProperty('white-space', 'nowrap', 'important');
 
     // 子要素 <rt> のインラインスタイルを直接 !important 付きで上書き
     rt.style.setProperty('position', 'absolute', 'important');
