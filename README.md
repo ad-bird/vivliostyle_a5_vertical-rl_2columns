@@ -123,7 +123,7 @@ neko<br>
 
 ## 原稿データ作成
 
-「原稿」ディレクトリ内に、テキストエディタ（メモ帳など）でmarkdown（.md）ファイルを作成。
+「原稿」ディレクトリ内に、テキストエディタ（メモ帳など）でMarkdown（.md）ファイルを作成。
 
 ファイル名は任意だが、vivliostyle.config.jsで指定するファイル名と同じにする。
 
@@ -154,3 +154,7 @@ vivliostyle.config.js で適宜、原稿のMarkdown（.md）ファイルを指�
 同じく以下を実行。
 
     vivliostyle build
+
+## 細かい設定
+
+- 親文字とルビとの距離は、ruby.js の `rt.style.setProperty('right', '-0.4em', 'important'); //親文字とルビの距離` で調整。
