@@ -8,6 +8,12 @@ LTS版でよい。
 
 [Node.js — Node.js®をダウンロードする](https://nodejs.org/ja/download)
 
+上記リンク先のページ上段のインストール方法が分かりづらい人は、
+ページ中段の
+「アーキテクチャーで動作する
+Windows 用のビルド済みのNode.js®も利用できます。」
+で「Windows インストーラー (.msi)」をダウンロードして、インストールするのが手っ取り早い。
+
 ## Vivliostyle CLIをインストール
 
 ターミナル（WindowsであればPowerShell）を開いて、以下を実行。
