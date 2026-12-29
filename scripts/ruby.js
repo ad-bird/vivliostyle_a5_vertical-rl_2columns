@@ -3,6 +3,7 @@
   function applyRubyStyles(ruby, rt, isOver) {
     // 親要素 <ruby> のスタイル
     ruby.style.setProperty('position', 'relative', 'important');
+    //ルビつきの文字が行の折返しにきたら、折返しを禁止して次の行に送る。ルビつきのまま折り返したい場合はモノルビにする
     ruby.style.setProperty('display', 'inline-block', 'important');
     ruby.style.setProperty('white-space', 'nowrap', 'important');
 
